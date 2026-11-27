@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+nav {
+    background: #1e293b;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid #334155;
+}
+
+nav a:first-child {
+    font-size: 22px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-right: auto;
+}
+
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+main {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #1e293b;
+    border-radius: 12px;
+}
+
+h1 {
+    color: #f8fafc;
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+}
+
+button, .button {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+button:hover, .button:hover {
+    background: #0369a1;
+}
+
+.danger {
+    background: #b91c1c;
+}
+
+.credential {
+    background: #0f172a;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.credential form, nav form {
+    display: inline-block;
+}
+
+.message {
+    padding: 12px;
+    background: #164e63;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 15px;
+        padding: 20px;
+    }
+}

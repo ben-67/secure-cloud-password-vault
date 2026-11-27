@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Password Generator</h1>
+
+<p>Generate a random 24-character password using
+   cryptographically secure randomness.</p>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit">Generate Password</button>
+</form>
+
+{% if password %}
+    <label>Generated Password</label>
+    <input type="text" value="{{ password }}" readonly>
+{% endif %}
+
+<a href="/vault">Back to Vault</a>
+{% endblock %}

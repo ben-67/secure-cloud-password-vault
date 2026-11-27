@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>My Password Vault</h1>
+
+<p>Welcome, {{ session.username }}.</p>
+
+<a class="button" href="/add">Add Credential</a>
+<a class="button" href="/generate">Generate Password</a>
+
+{% for item in credentials %}
+<div class="credential">
+    <h2>{{ item.website }}</h2>
+    <p>Account: {{ item.account }}</p>
+    <p>Password: ••••••••••••</p>
+
+    <form action="/reveal/{{ item.id }}" method="POST">
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+        <button>Reveal</button>
+    </form>
+
+    <a class="button" href="/edit/{{ item.id }}">Edit</a>
+
+    <form action="/delete/{{ item.id }}" method="POST">
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+        <button class="danger">Delete</button>
+    </form>
+</div>
+{% else %}
+<p>Your vault is empty. Add your first credential.</p>
+{% endfor %}
+
+{% endblock %}
